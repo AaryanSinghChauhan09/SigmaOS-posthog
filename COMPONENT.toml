@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-posthog"
+version = "0.1.0"
+category = "bi-analytics"
+description = "PostHog product analytics management for SigmaOS"
