@@ -78,4 +78,57 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(PosthogError::InvalidEvent(_))));
     }
+
+    #[test]
+    fn test_event_properties_preserved_aaa() {
+        // Arrange
+        let mut e = PosthogEvent::new("signup", "user-1").unwrap();
+        // Act
+        e.add_property("plan", "pro");
+        e.add_property("source", "web");
+        // Assert
+        assert_eq!(e.properties.len(), 2);
+        assert_eq!(e.properties[0], ("plan".to_string(), "pro".to_string()));
+    }
+
+    #[test]
+    fn test_flag_disabled_at_zero_rollout_aaa() {
+        // Arrange / Act
+        let flag = FeatureFlag::new("exp", 0);
+        // Assert
+        assert!(!flag.enabled);
+        assert!(!flag.is_enabled_for(0));
+    }
+
+    #[test]
+    fn test_capture_multiple_events_aaa() {
+        // Arrange
+        let mut mgr = PosthogManager::new();
+        // Act
+        mgr.capture(PosthogEvent::new("a", "u1").unwrap());
+        mgr.capture(PosthogEvent::new("b", "u2").unwrap());
+        // Assert
+        assert_eq!(mgr.event_count(), 2);
+    }
+
+    #[test]
+    fn test_add_and_get_flag_full_rollout_aaa() {
+        // Arrange
+        let mut mgr = PosthogManager::new();
+        mgr.add_flag(FeatureFlag::new("new_ui", 100));
+        // Act / Assert
+        let f = mgr.get_flag("new_ui").unwrap();
+        assert!(f.enabled);
+        assert!(f.is_enabled_for(100));
+    }
+
+    #[test]
+    fn test_flag_rollout_boundary_aaa() {
+        // Arrange
+        let flag = FeatureFlag::new("f", 50);
+        // Act / Assert
+        assert!(flag.is_enabled_for(50));
+        assert!(!flag.is_enabled_for(51));
+    }
+
 }
