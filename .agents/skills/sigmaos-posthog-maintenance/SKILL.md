@@ -1,6 +1,6 @@
 ---
 name: sigmaos-posthog-maintenance
-description: Maintain SigmaOS-posthog (system): PostHog product analytics management for SigmaOS
+description: "Maintain SigmaOS-posthog (system): PostHog product analytics management for SigmaOS"
 ---
 
 # SigmaOS-posthog Maintenance & Parity Skill
