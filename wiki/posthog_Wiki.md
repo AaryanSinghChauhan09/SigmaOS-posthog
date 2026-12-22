@@ -6,7 +6,7 @@ PostHog product analytics management for SigmaOS
 
 SigmaOS-posthog is a SigmaOS component. **Category:** bi-analytics
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-posthog`
 
 **Depends on:** (none)
 
